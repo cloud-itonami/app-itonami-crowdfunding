@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-crowdfunding-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCrowdfunding",
+  "ontologySha256": "7db1af52c04f6e15939750078932fe2066a822abb76599927e1944e996e1a5b6",
+  "ontologyMetadataSha256": "7b7527c761cd160bb51cec3f90b672aedaeb7f58a29f9118888fd41806c23d2b",
+  "sdkTreeSha256": "40d5b0d6885455a1da3f1e41b019711c0d4c7f81a2c9416e520961a3fe571994",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1df374c17230dc5601c3a15212392d012fdcc518f0407b307d86b3e77e39f89f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "79f127bcc6995415331485c737583a20d854a2a15d2bbbb0366b26e80d9da337"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "03b6664919d0d4f181e8c5644932f949072eaccf1721e4f6797ea6ab7ae31efd"
+    },
+    {
+      "path": "sdk/ontology/actions/executeSettlement.ts",
+      "sha256": "805b33ac6b45b5aeebaa8a9fb477468465d0895ee5c3994369e0b664fa38caf9"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillClaim.ts",
+      "sha256": "a43d1ab8723238928c2c28d8467b2c6a3bccddd711b39b9b87bd292524d54c0c"
+    },
+    {
+      "path": "sdk/ontology/actions/launchCampaign.ts",
+      "sha256": "c6d50e28fa345a14fff9951b32a2ab1c1d241b022cd7c3aa68f7102a1b5cf05c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPledge.ts",
+      "sha256": "7a842803a1fae2d509dfe4f4fe143e99feb75639f3e549f48f9c376ce9dc464b"
+    },
+    {
+      "path": "sdk/ontology/actions/remitTithe.ts",
+      "sha256": "61b5bc12b6f68e465077276611b3f114f9bfc3247c9db44a8cf8adb3ccd40691"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0a22443b38bbc29b86168c8c1d6927ad40d3c56aa1598755693ce3612dede7f4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "201828dd7710a5539447e91431d0f3665ec06537630a4a40d3e5e699b6ed5cfa"
+    },
+    {
+      "path": "sdk/ontology/objects/Campaign.ts",
+      "sha256": "62acaacc8f7bbf1543bc988d6ce5b2e9306182f4acfc5b19da5ed30956e07cae"
+    },
+    {
+      "path": "sdk/ontology/objects/Claim.ts",
+      "sha256": "8ca876160aef9dc9d9428275fdcdd714383db9f2d6fdb0dfbcb185e0cdd48710"
+    },
+    {
+      "path": "sdk/ontology/objects/Pledge.ts",
+      "sha256": "2384be7a4338ac46fd4841d5a750439f83cb0d9fbfbba8dce7d5e1337a8ec745"
+    },
+    {
+      "path": "sdk/ontology/objects/Settlement.ts",
+      "sha256": "3d53238f7db450a990a955447edc50b70345629165cf0ae30daa4ccc5969c480"
+    },
+    {
+      "path": "sdk/ontology/objects/Supporter.ts",
+      "sha256": "56555c4d0953aab9dd3622689d7bea6343fa49f4c9df7f834310bbe3903a9d66"
+    },
+    {
+      "path": "sdk/ontology/objects/TitheRecord.ts",
+      "sha256": "7c2928db6488d89562d252f1bf61c5f250b754cf4334904c290ddc0f0ca9a315"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
