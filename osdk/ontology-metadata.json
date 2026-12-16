@@ -2,7 +2,7 @@
   "actionTypes": {
     "execute-settlement": {
       "apiName": "execute-settlement",
-      "description": "Processes the financial settlement for a completed campaign, computing gross, tithe, fee, and net amounts.",
+      "description": "Executes a financial settlement for a campaign including platform fee deduction and net payout.",
       "displayName": "Execute Settlement",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -65,15 +74,6 @@
             }
           }
         },
-        "feeAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FeeAmount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -109,48 +109,66 @@
             }
           }
         },
-        "grossAmount": {
+        "isExecuted": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "GrossAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "netAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NetAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "settledAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SettledAt",
+          "displayName": "IsExecuted",
           "required": false,
           "typeClasses": []
         },
-        "settlementStatus": {
+        "netPayout": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NetPayout",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SettlementStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "titheAmount": {
+        "platformFee": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TitheAmount",
+          "displayName": "PlatformFee",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "settlementAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SettlementAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "settlementDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SettlementDate",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "fulfill-claim": {
       "apiName": "fulfill-claim",
-      "description": "Marks a claim as fulfilled and records the fulfillment timestamp for reward delivery.",
+      "description": "Marks a reward claim as fulfilled and records the fulfillment date.",
       "displayName": "Fulfill Claim",
       "operations": [
         {
@@ -187,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "claimStatus": {
           "dataType": {
             "type": "string"
@@ -194,15 +221,6 @@
           "description": "",
           "displayName": "ClaimStatus",
           "required": true,
-          "typeClasses": []
-        },
-        "claimedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClaimedAt",
-          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -259,13 +277,13 @@
             }
           }
         },
-        "fulfilledAt": {
+        "fulfilledDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "FulfilledAt",
-          "required": false,
+          "displayName": "FulfilledDate",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -303,21 +321,39 @@
             }
           }
         },
-        "rewardDescription": {
+        "isFulfilled": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "RewardDescription",
-          "required": true,
+          "displayName": "IsFulfilled",
+          "required": false,
           "typeClasses": []
         },
-        "shippingAddress": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShippingAddress",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedDate",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +381,7 @@
     },
     "launch-campaign": {
       "apiName": "launch-campaign",
-      "description": "Transitions a draft campaign to active status, making it available for pledges on the public appview.",
+      "description": "Creates and activates a new crowdfunding campaign with target amount and deadline.",
       "displayName": "Launch Campaign",
       "operations": [
         {
@@ -363,6 +399,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -378,7 +423,7 @@
           },
           "description": "",
           "displayName": "CurrentAmount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "deadline": {
@@ -470,13 +515,31 @@
             }
           }
         },
-        "productDescription": {
+        "isPublic": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPublic",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProductDescription",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -521,7 +584,7 @@
     },
     "record-pledge": {
       "apiName": "record-pledge",
-      "description": "Creates a new pledge record linking a supporter to a campaign with a specified amount and reward tier.",
+      "description": "Records a new financial pledge from a supporter toward a campaign.",
       "displayName": "Record Pledge",
       "operations": [
         {
@@ -530,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -619,12 +691,21 @@
             }
           }
         },
-        "paymentMethod": {
+        "isConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaymentMethod",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -637,31 +718,31 @@
           "required": true,
           "typeClasses": []
         },
-        "pledgeStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PledgeStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "pledgeTier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PledgeTier",
-          "required": true,
-          "typeClasses": []
-        },
-        "pledgedAt": {
+        "pledgeTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PledgedAt",
+          "displayName": "PledgeTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "rewardTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RewardTier",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +769,7 @@
     },
     "remit-tithe": {
       "apiName": "remit-tithe",
-      "description": "Remits the accrued tithe amount from a settlement to the designated Itonami governance account.",
+      "description": "Records a tithe remittance by a supporter and initiates reconciliation.",
       "displayName": "Remit Tithe",
       "operations": [
         {
@@ -697,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,12 +876,39 @@
             }
           }
         },
-        "remittedAt": {
+        "isReconciled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsReconciled",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "remittanceDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RemittedAt",
+          "displayName": "RemittanceDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -801,24 +918,6 @@
           },
           "description": "",
           "displayName": "TitheAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "tithePercentage": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TithePercentage",
-          "required": true,
-          "typeClasses": []
-        },
-        "titheStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TitheStatus",
           "required": true,
           "typeClasses": []
         },
@@ -847,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-crowdfunding under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Campaign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -969,7 +1060,7 @@
           "apiName": "pledges",
           "cardinality": "MANY",
           "displayName": "pledges",
-          "linkTypeRid": "ri.Campaign.campaign-has-pledges.Pledge",
+          "linkTypeRid": "ri.Campaign.campaign-pledges.Pledge",
           "objectTypeApiName": "Pledge",
           "status": "ACTIVE"
         },
@@ -977,8 +1068,26 @@
           "apiName": "settlements",
           "cardinality": "MANY",
           "displayName": "settlements",
-          "linkTypeRid": "ri.Campaign.campaign-settled-via.Settlement",
+          "linkTypeRid": "ri.Campaign.campaign-settlements.Settlement",
           "objectTypeApiName": "Settlement",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.crowdfunding-pre-sales-to-repository-anchor.Campaign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.crowdfunding-pre-sales-to-canonical-parent.Campaign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -986,7 +1095,7 @@
         "aliases": [],
         "apiName": "Campaign",
         "datasources": [],
-        "description": "A crowdfunding campaign for an OEM D2C product pre-sale or market validation initiative.",
+        "description": "A crowdfunding campaign for OEM D2C product pre-sales and market validation.",
         "displayName": "Campaign",
         "icon": {
           "color": "#2D72D2",
@@ -1002,6 +1111,18 @@
             },
             "displayName": "CampaignTitle",
             "rid": "ri.Campaign.campaignTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Campaign.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1092,12 +1213,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productDescription": {
+          "isPublic": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPublic",
+            "rid": "ri.Campaign.isPublic",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProductDescription",
-            "rid": "ri.Campaign.productDescription",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Campaign.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Campaign.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1162,7 +1307,7 @@
     "Claim": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1175,7 +1320,7 @@
           "cardinality": "ONE",
           "displayName": "pledge",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Pledge.pledge-claimed-as.Claim",
+          "linkTypeRid": "ri.Pledge.pledge-claims.Claim",
           "objectTypeApiName": "Pledge",
           "status": "ACTIVE"
         }
@@ -1184,7 +1329,7 @@
         "aliases": [],
         "apiName": "Claim",
         "datasources": [],
-        "description": "A claim record in the campaign claim pipeline for processing supporter reward fulfillment.",
+        "description": "A claim record for fulfillment of a pledged reward against a campaign.",
         "displayName": "Claim",
         "icon": {
           "color": "#2D72D2",
@@ -1194,24 +1339,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "claimStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClaimStatus",
-            "rid": "ri.Claim.claimStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Claim.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "claimedAt": {
+          "claimStatus": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ClaimedAt",
-            "rid": "ri.Claim.claimedAt",
+            "displayName": "ClaimStatus",
+            "rid": "ri.Claim.claimStatus",
             "status": {
               "type": "active"
             },
@@ -1266,12 +1411,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fulfilledAt": {
+          "fulfilledDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "FulfilledAt",
-            "rid": "ri.Claim.fulfilledAt",
+            "displayName": "FulfilledDate",
+            "rid": "ri.Claim.fulfilledDate",
             "status": {
               "type": "active"
             },
@@ -1290,24 +1435,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rewardDescription": {
+          "isFulfilled": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RewardDescription",
-            "rid": "ri.Claim.rewardDescription",
+            "displayName": "IsFulfilled",
+            "rid": "ri.Claim.isFulfilled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shippingAddress": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShippingAddress",
-            "rid": "ri.Claim.shippingAddress",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Claim.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Claim.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedDate",
+            "rid": "ri.Claim.submittedDate",
             "status": {
               "type": "active"
             },
@@ -1348,7 +1517,7 @@
     "Pledge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1361,16 +1530,15 @@
           "cardinality": "ONE",
           "displayName": "campaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Campaign.campaign-has-pledges.Pledge",
+          "linkTypeRid": "ri.Campaign.campaign-pledges.Pledge",
           "objectTypeApiName": "Campaign",
           "status": "ACTIVE"
         },
         {
           "apiName": "supporter",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "supporter",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Supporter.pledge-made-by-supporter.Pledge",
+          "linkTypeRid": "ri.Pledge.pledge-supporter.Supporter",
           "objectTypeApiName": "Supporter",
           "status": "ACTIVE"
         },
@@ -1378,7 +1546,7 @@
           "apiName": "claims",
           "cardinality": "MANY",
           "displayName": "claims",
-          "linkTypeRid": "ri.Pledge.pledge-claimed-as.Claim",
+          "linkTypeRid": "ri.Pledge.pledge-claims.Claim",
           "objectTypeApiName": "Claim",
           "status": "ACTIVE"
         }
@@ -1387,7 +1555,7 @@
         "aliases": [],
         "apiName": "Pledge",
         "datasources": [],
-        "description": "An individual financial commitment by a supporter toward a crowdfunding campaign.",
+        "description": "An individual financial commitment by a supporter toward a campaign.",
         "displayName": "Pledge",
         "icon": {
           "color": "#2D72D2",
@@ -1397,6 +1565,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Pledge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1457,12 +1637,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paymentMethod": {
+          "isConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConfirmed",
+            "rid": "ri.Pledge.isConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PaymentMethod",
-            "rid": "ri.Pledge.paymentMethod",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Pledge.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1481,36 +1673,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pledgeStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PledgeStatus",
-            "rid": "ri.Pledge.pledgeStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pledgeTier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PledgeTier",
-            "rid": "ri.Pledge.pledgeTier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pledgedAt": {
+          "pledgeTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PledgedAt",
-            "rid": "ri.Pledge.pledgedAt",
+            "displayName": "PledgeTimestamp",
+            "rid": "ri.Pledge.pledgeTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Pledge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rewardTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RewardTier",
+            "rid": "ri.Pledge.rewardTier",
             "status": {
               "type": "active"
             },
@@ -1551,7 +1743,7 @@
     "Settlement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1564,16 +1756,8 @@
           "cardinality": "ONE",
           "displayName": "campaign",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Campaign.campaign-settled-via.Settlement",
+          "linkTypeRid": "ri.Campaign.campaign-settlements.Settlement",
           "objectTypeApiName": "Campaign",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "titheRecords",
-          "cardinality": "MANY",
-          "displayName": "titheRecords",
-          "linkTypeRid": "ri.Settlement.settlement-accrues-tithe.TitheRecord",
-          "objectTypeApiName": "TitheRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1581,7 +1765,7 @@
         "aliases": [],
         "apiName": "Settlement",
         "datasources": [],
-        "description": "A financial settlement record that distributes pledged funds to the campaign organizer after campaign completion.",
+        "description": "A financial settlement record for a campaign after its deadline or funding milestone.",
         "displayName": "Settlement",
         "icon": {
           "color": "#2D72D2",
@@ -1591,6 +1775,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Settlement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1639,18 +1835,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "feeAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FeeAmount",
-            "rid": "ri.Settlement.feeAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1663,60 +1847,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grossAmount": {
+          "isExecuted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsExecuted",
+            "rid": "ri.Settlement.isExecuted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "netPayout": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "GrossAmount",
-            "rid": "ri.Settlement.grossAmount",
+            "displayName": "NetPayout",
+            "rid": "ri.Settlement.netPayout",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "netAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "NetAmount",
-            "rid": "ri.Settlement.netAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "settledAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SettledAt",
-            "rid": "ri.Settlement.settledAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "settlementStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SettlementStatus",
-            "rid": "ri.Settlement.settlementStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Settlement.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "titheAmount": {
+          "platformFee": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TitheAmount",
-            "rid": "ri.Settlement.titheAmount",
+            "displayName": "PlatformFee",
+            "rid": "ri.Settlement.platformFee",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Settlement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SettlementAmount",
+            "rid": "ri.Settlement.settlementAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SettlementDate",
+            "rid": "ri.Settlement.settlementDate",
             "status": {
               "type": "active"
             },
@@ -1757,7 +1965,7 @@
     "Supporter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1767,10 +1975,19 @@
       "linkTypes": [
         {
           "apiName": "pledges",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "pledges",
-          "linkTypeRid": "ri.Supporter.pledge-made-by-supporter.Pledge",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Pledge.pledge-supporter.Supporter",
           "objectTypeApiName": "Pledge",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "titheRecords",
+          "cardinality": "MANY",
+          "displayName": "titheRecords",
+          "linkTypeRid": "ri.Supporter.supporter-tithe-records.TitheRecord",
+          "objectTypeApiName": "TitheRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1778,7 +1995,7 @@
         "aliases": [],
         "apiName": "Supporter",
         "datasources": [],
-        "description": "An individual or entity that has pledged support to a crowdfunding campaign.",
+        "description": "An individual or entity that has pledged to a crowdfunding campaign.",
         "displayName": "Supporter",
         "icon": {
           "color": "#2D72D2",
@@ -1788,12 +2005,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "atProtocolDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AtProtocolDid",
-            "rid": "ri.Supporter.atProtocolDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Supporter.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1872,12 +2089,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.Supporter.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Supporter.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.Supporter.registeredAt",
+            "displayName": "RegistrationDate",
+            "rid": "ri.Supporter.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Supporter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1930,7 +2183,7 @@
     "TitheRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1939,12 +2192,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "settlement",
+          "apiName": "supporter",
           "cardinality": "ONE",
-          "displayName": "settlement",
+          "displayName": "supporter",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Settlement.settlement-accrues-tithe.TitheRecord",
-          "objectTypeApiName": "Settlement",
+          "linkTypeRid": "ri.Supporter.supporter-tithe-records.TitheRecord",
+          "objectTypeApiName": "Supporter",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2205,7 @@
         "aliases": [],
         "apiName": "TitheRecord",
         "datasources": [],
-        "description": "A record tracking the tithe (10%) deduction from campaign settlements per the Itonami financial governance model.",
+        "description": "A tithe (decima) remittance record associated with a supporter's pledge activity.",
         "displayName": "Tithe Record",
         "icon": {
           "color": "#2D72D2",
@@ -1962,6 +2215,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TitheRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2022,12 +2287,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "remittedAt": {
+          "isReconciled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsReconciled",
+            "rid": "ri.TitheRecord.isReconciled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TitheRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "remittanceDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RemittedAt",
-            "rid": "ri.TitheRecord.remittedAt",
+            "displayName": "RemittanceDate",
+            "rid": "ri.TitheRecord.remittanceDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TitheRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2040,30 +2341,6 @@
             },
             "displayName": "TitheAmount",
             "rid": "ri.TitheRecord.titheAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tithePercentage": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TithePercentage",
-            "rid": "ri.TitheRecord.tithePercentage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "titheStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TitheStatus",
-            "rid": "ri.TitheRecord.titheStatus",
             "status": {
               "type": "active"
             },
@@ -2100,54 +2377,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "crowdfundingPreSalesGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "crowdfundingPreSalesGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.crowdfunding-pre-sales-to-repository-anchor.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "crowdfundingPreSalesDomainItems",
+          "cardinality": "MANY",
+          "displayName": "crowdfundingPreSalesDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.crowdfunding-pre-sales-to-canonical-parent.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCrowdfunding",
-    "description": "Ontology for OEM D2C pre-sales, market validation, and crowdfunding campaign lifecycle management across the Itonami cloud platform.",
+    "description": "Domain ontology for OEM D2C pre-sales, market validation, and crowdfunding campaign lifecycle management across campaign, pledge, settlement, tithe, and supporter entities.",
     "displayName": "Itonami Crowdfunding Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-crowdfunding-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

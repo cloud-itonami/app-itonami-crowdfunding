@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Campaign } from './Campaign.js';
-import type { TitheRecord } from './TitheRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,33 @@ import type {
 
 export namespace Settlement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'feeAmount'
     | 'governanceStatus'
-    | 'grossAmount'
-    | 'netAmount'
-    | 'settledAt'
-    | 'settlementStatus'
-    | 'titheAmount'
+    | 'isExecuted'
+    | 'netPayout'
+    | 'ontologyVerificationState'
+    | 'platformFee'
+    | 'repositoryAnchorId'
+    | 'settlementAmount'
+    | 'settlementDate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly campaign: $SingleLinkAccessor<Campaign>;
-    readonly titheRecords: TitheRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +71,51 @@ export namespace Settlement {
     /**
      *   property status: active
      *
-     *   display name: 'FeeAmount'
-     */
-    readonly feeAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GrossAmount'
+     *   display name: 'IsExecuted'
      */
-    readonly grossAmount: $PropType['double'] | undefined;
+    readonly isExecuted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NetAmount'
+     *   display name: 'NetPayout'
      */
-    readonly netAmount: $PropType['double'] | undefined;
+    readonly netPayout: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettledAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly settledAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementStatus'
+     *   display name: 'PlatformFee'
      */
-    readonly settlementStatus: $PropType['string'] | undefined;
+    readonly platformFee: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitheAmount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly titheAmount: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementAmount'
+     */
+    readonly settlementAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementDate'
+     */
+    readonly settlementDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +158,7 @@ export interface Settlement extends $ObjectTypeDefinition {
     strictProps: Settlement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Settlement';
-    description: 'A financial settlement record that distributes pledged funds to the campaign organizer after campaign completion.';
+    description: 'A financial settlement record for a campaign after its deadline or funding milestone.';
     displayName: 'Settlement';
     icon: {
       type: 'blueprint';
@@ -155,19 +167,24 @@ export interface Settlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       campaign: $ObjectMetadata.Link<Campaign, false>;
-      titheRecords: $ObjectMetadata.Link<TitheRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +212,51 @@ export interface Settlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FeeAmount'
-       */
-      feeAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GrossAmount'
+       *   display name: 'IsExecuted'
        */
-      grossAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      isExecuted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NetAmount'
+       *   display name: 'NetPayout'
        */
-      netAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      netPayout: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledAt'
+       *   display name: 'OntologyVerificationState'
        */
-      settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementStatus'
+       *   display name: 'PlatformFee'
        */
-      settlementStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      platformFee: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitheAmount'
+       *   display name: 'RepositoryAnchorId'
        */
-      titheAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementAmount'
+       */
+      settlementAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementDate'
+       */
+      settlementDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

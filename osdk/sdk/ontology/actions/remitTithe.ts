@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace remitTithe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +47,35 @@ export namespace remitTithe {
       nullable: false;
       type: 'string';
     };
-    remittedAt: {
-      displayName: 'RemittedAt';
+    isReconciled: {
+      displayName: 'IsReconciled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    remittanceDate: {
+      displayName: 'RemittanceDate';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     titheAmount: {
       displayName: 'TitheAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
-    };
-    tithePercentage: {
-      displayName: 'TithePercentage';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    titheStatus: {
-      displayName: 'TitheStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,11 @@ export namespace remitTithe {
   };
 
   /**
-   * Remits the accrued tithe amount from a settlement to the designated Itonami governance account.
+   * Records a tithe remittance by a supporter and initiates reconciliation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +107,15 @@ export namespace remitTithe {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly remittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isReconciled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly remittanceDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly titheAmount: ActionParam.PrimitiveType<'double'>;
-
-    readonly tithePercentage: ActionParam.PrimitiveType<'double'>;
-
-    readonly titheStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace remitTithe {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Remits the accrued tithe amount from a settlement to the designated Itonami governance account.
+     * Records a tithe remittance by a supporter and initiates reconciliation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: remitTithe.Params,
@@ -124,28 +140,30 @@ export namespace remitTithe {
 }
 
 /**
- * Remits the accrued tithe amount from a settlement to the designated Itonami governance account.
+ * Records a tithe remittance by a supporter and initiates reconciliation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [remittedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} isReconciled
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} remittanceDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} titheAmount
- * @param {ActionParam.PrimitiveType<"double">} tithePercentage
- * @param {ActionParam.PrimitiveType<"string">} titheStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface remitTithe extends ActionDefinition<remitTithe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'remitTithe';
-    description: 'Remits the accrued tithe amount from a settlement to the designated Itonami governance account.';
+    description: 'Records a tithe remittance by a supporter and initiates reconciliation.';
     displayName: 'Remit Tithe';
     modifiedEntities: {
       TitheRecord: {

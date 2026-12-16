@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Settlement } from './Settlement.js';
+import type { Supporter } from './Supporter.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,31 @@ import type {
 
 export namespace TitheRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'remittedAt'
+    | 'isReconciled'
+    | 'ontologyVerificationState'
+    | 'remittanceDate'
+    | 'repositoryAnchorId'
     | 'titheAmount'
-    | 'tithePercentage'
-    | 'titheStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly settlement: $SingleLinkAccessor<Settlement>;
+    readonly supporter: $SingleLinkAccessor<Supporter>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +75,33 @@ export namespace TitheRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RemittedAt'
+     *   display name: 'IsReconciled'
      */
-    readonly remittedAt: $PropType['timestamp'] | undefined;
+    readonly isReconciled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RemittanceDate'
+     */
+    readonly remittanceDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TitheAmount'
      */
     readonly titheAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TithePercentage'
-     */
-    readonly tithePercentage: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TitheStatus'
-     */
-    readonly titheStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface TitheRecord extends $ObjectTypeDefinition {
     strictProps: TitheRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TitheRecord';
-    description: 'A record tracking the tithe (10%) deduction from campaign settlements per the Itonami financial governance model.';
+    description: "A tithe (decima) remittance record associated with a supporter's pledge activity.";
     displayName: 'Tithe Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface TitheRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      settlement: $ObjectMetadata.Link<Settlement, false>;
+      supporter: $ObjectMetadata.Link<Supporter, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +204,33 @@ export interface TitheRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RemittedAt'
+       *   display name: 'IsReconciled'
        */
-      remittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RemittanceDate'
+       */
+      remittanceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TitheAmount'
        */
       titheAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TithePercentage'
-       */
-      tithePercentage: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TitheStatus'
-       */
-      titheStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

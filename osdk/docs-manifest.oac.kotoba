@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-crowdfunding
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.crowdfundingpresales.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-crowdfunding")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 9256)
+    (:md/sha256 "b198d5579b99bcb8dec3511e02ac16810374f0334d5ce2a8236ce273e0520b76"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 5261)
+    (:md/sha256 "c6bda6d59b8bc57aa9b460bb8dbe8466639fd3eb832c60713896d92caa78bc13"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 12369)
+    (:md/sha256 "651effe9acc083dc7b611213d679c6eb3724b1185b0efe60a09057d0a7b62687"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "claim-pipeline/README.md")
+    (:md/role :readme)
+    (:md/bytes 2282)
+    (:md/sha256 "1e5fcfc5aa7e27d4ee10e348267c3a4be6692cf9ac7d56ae565759ff3c31ff2b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 14712)
+    (:md/sha256 "b9d44e14e7aa4eb24b3fa18e34f4cecb3a9a6c42a72c4ecc20930da93bc5690a"))
+
+)

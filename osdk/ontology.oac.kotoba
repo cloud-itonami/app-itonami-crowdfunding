@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-crowdfunding")
   (:iri-base "https://itonami.cloud/ns/crowdfunding-pre-sales#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :crowdfunding-pre-sales/Campaign
     (:extends [:kotoba/Resource])
-    (:implements [:crowdfunding-pre-sales/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :crowdfunding-pre-sales/entityId)
-    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/campaignTitle :crowdfunding-pre-sales/productDescription :crowdfunding-pre-sales/targetAmount :crowdfunding-pre-sales/currentAmount :crowdfunding-pre-sales/deadline :crowdfunding-pre-sales/status])
-    (:invariant "A campaign in 'active' status must have a deadline that has not yet passed; a campaign cannot transition to 'funded' unless currentAmount >=")
-    (:meaning "Governs the state machine transitions of a crowdfunding campaign from draft through active, funded, or failed states."))
+    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/campaignTitle :crowdfunding-pre-sales/targetAmount :crowdfunding-pre-sales/currentAmount :crowdfunding-pre-sales/deadline :crowdfunding-pre-sales/status :crowdfunding-pre-sales/isPublic])
+    (:invariant "A campaign must have at least one active pledge before transitioning to funded status; deadline must be in the future at launch time.")
+    (:meaning "Governs the state transitions of a crowdfunding campaign from draft through active to funded or expired."))
 
   (class :crowdfunding-pre-sales/Pledge
     (:extends [:kotoba/Resource])
-    (:implements [:crowdfunding-pre-sales/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :crowdfunding-pre-sales/entityId)
-    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/pledgeAmount :crowdfunding-pre-sales/pledgeTier :crowdfunding-pre-sales/pledgeStatus :crowdfunding-pre-sales/pledgedAt :crowdfunding-pre-sales/paymentMethod])
-    (:invariant "pledgeAmount must be > 0; pledgeStatus must only transition forward (pending -> confirmed -> settled); a confirmed pledge must reference an")
-    (:meaning "Ensures that every pledge is correctly associated with a supporter and campaign, and that amounts are non-negative."))
+    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/pledgeAmount :crowdfunding-pre-sales/pledgeTimestamp :crowdfunding-pre-sales/rewardTier :crowdfunding-pre-sales/isConfirmed])
+    (:invariant "pledgeAmount > 0 AND isConfirmed implies pledgeTimestamp <= campaign.deadline.")
+    (:meaning "Ensures that each pledge is uniquely attributable to a supporter and campaign, and that amounts are non-negative."))
 
   (class :crowdfunding-pre-sales/Settlement
     (:extends [:kotoba/Resource])
-    (:implements [:crowdfunding-pre-sales/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :crowdfunding-pre-sales/entityId)
-    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/grossAmount :crowdfunding-pre-sales/netAmount :crowdfunding-pre-sales/titheAmount :crowdfunding-pre-sales/feeAmount :crowdfunding-pre-sales/settledAt :crowdfunding-pre-sales/settlementStatus])
-    (:invariant "netAmount = grossAmount - titheAmount - feeAmount; titheAmount must equal grossAmount * tithePercentage / 100; all amounts must be >= 0.")
-    (:meaning "Validates the financial arithmetic of settlement records including tithe and fee deductions."))
-
-  (class :crowdfunding-pre-sales/Claim
-    (:extends [:kotoba/Resource])
-    (:implements [:crowdfunding-pre-sales/DomainGovernedArtifact])
-    (:primary-key :crowdfunding-pre-sales/entityId)
-    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/claimStatus :crowdfunding-pre-sales/rewardDescription :crowdfunding-pre-sales/shippingAddress :crowdfunding-pre-sales/claimedAt :crowdfunding-pre-sales/fulfilledAt])
-    (:invariant "A claim cannot be fulfilled unless its associated pledge has status 'settled'; fulfilledAt must be after claimedAt; claimStatus must not reg")
-    (:meaning "Manages the claim pipeline lifecycle ensuring claims are processed in order and fulfilled within the campaign window."))
+    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/settlementAmount :crowdfunding-pre-sales/settlementDate :crowdfunding-pre-sales/platformFee :crowdfunding-pre-sales/netPayout :crowdfunding-pre-sales/isExecuted])
+    (:invariant "settlementAmount = platformFee + netPayout AND isExecuted implies settlementDate <= now.")
+    (:meaning "Validates that settlement amounts, platform fees, and net payouts are arithmetically consistent."))
 
   (class :crowdfunding-pre-sales/Supporter
     (:extends [:kotoba/Resource])
-    (:implements [:crowdfunding-pre-sales/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :crowdfunding-pre-sales/entityId)
-    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/displayName :crowdfunding-pre-sales/atProtocolDid :crowdfunding-pre-sales/totalPledged :crowdfunding-pre-sales/registeredAt])
-    (:invariant "atProtocolDid must match the pattern 'did:plc:*'; totalPledged must equal the sum of all confirmed pledge amounts for this supporter.")
-    (:meaning "Tracks supporter identity via AT Protocol DIDs and aggregates their total pledged contributions."))
+    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/displayName :crowdfunding-pre-sales/registrationDate :crowdfunding-pre-sales/totalPledged :crowdfunding-pre-sales/isVerified])
+    (:invariant "isVerified = true OR totalPledged = 0.")
+    (:meaning "Enforces that only verified supporters may participate in campaigns requiring identity confirmation."))
 
   (class :crowdfunding-pre-sales/TitheRecord
     (:extends [:kotoba/Resource])
-    (:implements [:crowdfunding-pre-sales/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :crowdfunding-pre-sales/entityId)
-    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/tithePercentage :crowdfunding-pre-sales/titheAmount :crowdfunding-pre-sales/titheStatus :crowdfunding-pre-sales/remittedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record tracking the tithe (10%) deduction from campaign settlements per the Itonami financial governance model."))
+    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/titheAmount :crowdfunding-pre-sales/remittanceDate :crowdfunding-pre-sales/isReconciled])
+    (:invariant "titheAmount <= totalPledged AND isReconciled implies remittanceDate <= now.")
+    (:meaning "Tracks tithe obligations and ensures remittance amounts align with pledge totals."))
 
-  (relation :crowdfunding-pre-sales/campaignHasPledges
+  (class :crowdfunding-pre-sales/Claim
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :crowdfunding-pre-sales/entityId)
+    (:required [:crowdfunding-pre-sales/entityId :crowdfunding-pre-sales/claimStatus :crowdfunding-pre-sales/submittedDate :crowdfunding-pre-sales/fulfilledDate :crowdfunding-pre-sales/isFulfilled])
+    (:invariant "isFulfilled = true implies fulfilledDate != null AND claimStatus = 'delivered'.")
+    (:meaning "Manages the lifecycle of reward claims from submission through fulfillment or dispute resolution."))
+
+  (relation :crowdfunding-pre-sales/campaignPledges
     (:from :crowdfunding-pre-sales/Campaign)
     (:to :crowdfunding-pre-sales/Pledge)
     (:foreign-key :crowdfunding-pre-sales/entityId))
 
-  (relation :crowdfunding-pre-sales/pledgeMadeBySupporter
-    (:from :crowdfunding-pre-sales/Supporter)
-    (:to :crowdfunding-pre-sales/Pledge)
+  (relation :crowdfunding-pre-sales/pledgeSupporter
+    (:from :crowdfunding-pre-sales/Pledge)
+    (:to :crowdfunding-pre-sales/Supporter)
     (:foreign-key :crowdfunding-pre-sales/entityId))
 
-  (relation :crowdfunding-pre-sales/campaignSettledVia
+  (relation :crowdfunding-pre-sales/campaignSettlements
     (:from :crowdfunding-pre-sales/Campaign)
     (:to :crowdfunding-pre-sales/Settlement)
     (:foreign-key :crowdfunding-pre-sales/entityId))
 
-  (relation :crowdfunding-pre-sales/pledgeClaimedAs
+  (relation :crowdfunding-pre-sales/supporterTitheRecords
+    (:from :crowdfunding-pre-sales/Supporter)
+    (:to :crowdfunding-pre-sales/TitheRecord)
+    (:foreign-key :crowdfunding-pre-sales/entityId))
+
+  (relation :crowdfunding-pre-sales/pledgeClaims
     (:from :crowdfunding-pre-sales/Pledge)
     (:to :crowdfunding-pre-sales/Claim)
     (:foreign-key :crowdfunding-pre-sales/entityId))
 
-  (relation :crowdfunding-pre-sales/settlementAccruesTithe
-    (:from :crowdfunding-pre-sales/Settlement)
-    (:to :crowdfunding-pre-sales/TitheRecord)
-    (:foreign-key :crowdfunding-pre-sales/entityId))
+  (cross-relation :crowdfunding-pre-sales/crowdfundingPreSalesToRepositoryAnchor
+    (:from :crowdfunding-pre-sales/Campaign)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :crowdfunding-pre-sales/repositoryAnchorId))
+
+  (cross-relation :crowdfunding-pre-sales/crowdfundingPreSalesToCanonicalParent
+    (:from :crowdfunding-pre-sales/Campaign)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :crowdfunding-pre-sales/canonicalTargetId))
 
   (action :crowdfunding-pre-sales/launch-campaign
     (:target :crowdfunding-pre-sales/Campaign)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions a draft campaign to active status, making it available for pledges on the public appview."))
+    (:meaning "Creates and activates a new crowdfunding campaign with target amount and deadline."))
 
   (action :crowdfunding-pre-sales/record-pledge
     (:target :crowdfunding-pre-sales/Pledge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new pledge record linking a supporter to a campaign with a specified amount and reward tier."))
+    (:meaning "Records a new financial pledge from a supporter toward a campaign."))
 
   (action :crowdfunding-pre-sales/execute-settlement
     (:target :crowdfunding-pre-sales/Settlement)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Processes the financial settlement for a completed campaign, computing gross, tithe, fee, and net amounts."))
-
-  (action :crowdfunding-pre-sales/fulfill-claim
-    (:target :crowdfunding-pre-sales/Claim)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a claim as fulfilled and records the fulfillment timestamp for reward delivery."))
+    (:meaning "Executes a financial settlement for a campaign including platform fee deduction and net payout."))
 
   (action :crowdfunding-pre-sales/remit-tithe
     (:target :crowdfunding-pre-sales/TitheRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Remits the accrued tithe amount from a settlement to the designated Itonami governance account."))
+    (:meaning "Records a tithe remittance by a supporter and initiates reconciliation."))
+
+  (action :crowdfunding-pre-sales/fulfill-claim
+    (:target :crowdfunding-pre-sales/Claim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a reward claim as fulfilled and records the fulfillment date."))
 
 )

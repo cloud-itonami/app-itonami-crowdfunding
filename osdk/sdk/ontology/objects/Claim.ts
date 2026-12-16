@@ -17,16 +17,18 @@ import type {
 
 export namespace Claim {
   export type PropertyKeys =
-    | 'claimedAt'
+    | 'canonicalTargetId'
     | 'claimStatus'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fulfilledAt'
+    | 'fulfilledDate'
     | 'governanceStatus'
-    | 'rewardDescription'
-    | 'shippingAddress'
+    | 'isFulfilled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'submittedDate'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,9 @@ export namespace Claim {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +76,9 @@ export namespace Claim {
     /**
      *   property status: active
      *
-     *   display name: 'FulfilledAt'
+     *   display name: 'FulfilledDate'
      */
-    readonly fulfilledAt: $PropType['timestamp'] | undefined;
+    readonly fulfilledDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace Claim {
     /**
      *   property status: active
      *
-     *   display name: 'RewardDescription'
+     *   display name: 'IsFulfilled'
      */
-    readonly rewardDescription: $PropType['string'] | undefined;
+    readonly isFulfilled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippingAddress'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shippingAddress: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedDate'
+     */
+    readonly submittedDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface Claim extends $ObjectTypeDefinition {
     strictProps: Claim.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Claim';
-    description: 'A claim record in the campaign claim pipeline for processing supporter reward fulfillment.';
+    description: 'A claim record for fulfillment of a pledged reward against a campaign.';
     displayName: 'Claim';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface Claim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       pledge: $ObjectMetadata.Link<Pledge, false>;
@@ -161,9 +175,9 @@ export interface Claim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      claimedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +211,9 @@ export interface Claim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FulfilledAt'
+       *   display name: 'FulfilledDate'
        */
-      fulfilledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      fulfilledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface Claim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RewardDescription'
+       *   display name: 'IsFulfilled'
        */
-      rewardDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      isFulfilled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippingAddress'
+       *   display name: 'OntologyVerificationState'
        */
-      shippingAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedDate'
+       */
+      submittedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
