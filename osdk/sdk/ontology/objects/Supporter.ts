@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Pledge } from './Pledge.js';
+import type { TitheRecord } from './TitheRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,33 @@ import type {
 
 export namespace Supporter {
   export type PropertyKeys =
-    | 'atProtocolDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'registeredAt'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'totalPledged'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pledges: Pledge.ObjectSet;
+    readonly pledges: $SingleLinkAccessor<Pledge>;
+    readonly titheRecords: TitheRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AtProtocolDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly atProtocolDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +84,27 @@ export namespace Supporter {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'IsVerified'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface Supporter extends $ObjectTypeDefinition {
     strictProps: Supporter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Supporter';
-    description: 'An individual or entity that has pledged support to a crowdfunding campaign.';
+    description: 'An individual or entity that has pledged to a crowdfunding campaign.';
     displayName: 'Supporter';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface Supporter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pledges: $ObjectMetadata.Link<Pledge, true>;
+      pledges: $ObjectMetadata.Link<Pledge, false>;
+      titheRecords: $ObjectMetadata.Link<TitheRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +178,9 @@ export interface Supporter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AtProtocolDid'
+       *   display name: 'CanonicalTargetId'
        */
-      atProtocolDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +220,27 @@ export interface Supporter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'IsVerified'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

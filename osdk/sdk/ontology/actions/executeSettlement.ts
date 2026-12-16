@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeSettlement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,47 +41,53 @@ export namespace executeSettlement {
       nullable: false;
       type: 'string';
     };
-    feeAmount: {
-      displayName: 'FeeAmount';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    grossAmount: {
-      displayName: 'GrossAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    netAmount: {
-      displayName: 'NetAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    settledAt: {
-      displayName: 'SettledAt';
+    isExecuted: {
+      displayName: 'IsExecuted';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    settlementStatus: {
-      displayName: 'SettlementStatus';
+    netPayout: {
+      displayName: 'NetPayout';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    titheAmount: {
-      displayName: 'TitheAmount';
+    platformFee: {
+      displayName: 'PlatformFee';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    settlementAmount: {
+      displayName: 'SettlementAmount';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    settlementDate: {
+      displayName: 'SettlementDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +104,11 @@ export namespace executeSettlement {
   };
 
   /**
-   * Processes the financial settlement for a completed campaign, computing gross, tithe, fee, and net amounts.
+   * Executes a financial settlement for a campaign including platform fee deduction and net payout.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +117,21 @@ export namespace executeSettlement {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly feeAmount?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grossAmount: ActionParam.PrimitiveType<'double'>;
+    readonly isExecuted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly netAmount: ActionParam.PrimitiveType<'double'>;
+    readonly netPayout?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly settledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly settlementStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly platformFee: ActionParam.PrimitiveType<'double'>;
 
-    readonly titheAmount: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settlementAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly settlementDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace executeSettlement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Processes the financial settlement for a completed campaign, computing gross, tithe, fee, and net amounts.
+     * Executes a financial settlement for a campaign including platform fee deduction and net payout.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeSettlement.Params,
@@ -140,30 +156,32 @@ export namespace executeSettlement {
 }
 
 /**
- * Processes the financial settlement for a completed campaign, computing gross, tithe, fee, and net amounts.
+ * Executes a financial settlement for a campaign including platform fee deduction and net payout.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} [feeAmount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} grossAmount
- * @param {ActionParam.PrimitiveType<"double">} netAmount
- * @param {ActionParam.PrimitiveType<"timestamp">} [settledAt]
- * @param {ActionParam.PrimitiveType<"string">} [settlementStatus]
- * @param {ActionParam.PrimitiveType<"double">} titheAmount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isExecuted]
+ * @param {ActionParam.PrimitiveType<"double">} [netPayout]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} platformFee
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} settlementAmount
+ * @param {ActionParam.PrimitiveType<"timestamp">} settlementDate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeSettlement extends ActionDefinition<executeSettlement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeSettlement';
-    description: 'Processes the financial settlement for a completed campaign, computing gross, tithe, fee, and net amounts.';
+    description: 'Executes a financial settlement for a campaign including platform fee deduction and net payout.';
     displayName: 'Execute Settlement';
     modifiedEntities: {
       Settlement: {

@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fulfillClaim {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimedAt: {
-      displayName: 'ClaimedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     claimStatus: {
       displayName: 'ClaimStatus';
@@ -47,10 +47,10 @@ export namespace fulfillClaim {
       nullable: false;
       type: 'string';
     };
-    fulfilledAt: {
-      displayName: 'FulfilledAt';
+    fulfilledDate: {
+      displayName: 'FulfilledDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     governanceStatus: {
@@ -59,17 +59,29 @@ export namespace fulfillClaim {
       nullable: false;
       type: 'string';
     };
-    rewardDescription: {
-      displayName: 'RewardDescription';
+    isFulfilled: {
+      displayName: 'IsFulfilled';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    shippingAddress: {
-      displayName: 'ShippingAddress';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedDate: {
+      displayName: 'SubmittedDate';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,10 @@ export namespace fulfillClaim {
   };
 
   /**
-   * Marks a claim as fulfilled and records the fulfillment timestamp for reward delivery.
+   * Marks a reward claim as fulfilled and records the fulfillment date.
    */
   export interface Params {
-    readonly claimedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly claimStatus: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +113,17 @@ export namespace fulfillClaim {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fulfilledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly fulfilledDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rewardDescription: ActionParam.PrimitiveType<'string'>;
+    readonly isFulfilled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly shippingAddress: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly submittedDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace fulfillClaim {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a claim as fulfilled and records the fulfillment timestamp for reward delivery.
+     * Marks a reward claim as fulfilled and records the fulfillment date.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fulfillClaim.Params,
@@ -132,29 +148,31 @@ export namespace fulfillClaim {
 }
 
 /**
- * Marks a claim as fulfilled and records the fulfillment timestamp for reward delivery.
+ * Marks a reward claim as fulfilled and records the fulfillment date.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [claimedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} claimStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [fulfilledAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} fulfilledDate
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} rewardDescription
- * @param {ActionParam.PrimitiveType<"string">} shippingAddress
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFulfilled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} submittedDate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fulfillClaim extends ActionDefinition<fulfillClaim.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fulfillClaim';
-    description: 'Marks a claim as fulfilled and records the fulfillment timestamp for reward delivery.';
+    description: 'Marks a reward claim as fulfilled and records the fulfillment date.';
     displayName: 'Fulfill Claim';
     modifiedEntities: {
       Claim: {

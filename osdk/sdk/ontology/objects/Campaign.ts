@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Pledge } from './Pledge.js';
 import type { Settlement } from './Settlement.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +21,7 @@ import type {
 export namespace Campaign {
   export type PropertyKeys =
     | 'campaignTitle'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'currentAmount'
     | 'deadline'
@@ -26,14 +29,18 @@ export namespace Campaign {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'productDescription'
+    | 'isPublic'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'status'
     | 'targetAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly pledges: Pledge.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly settlements: Settlement.ObjectSet;
   }
 
@@ -44,6 +51,12 @@ export namespace Campaign {
      *   display name: 'CampaignTitle'
      */
     readonly campaignTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +102,21 @@ export namespace Campaign {
     /**
      *   property status: active
      *
-     *   display name: 'ProductDescription'
+     *   display name: 'IsPublic'
      */
-    readonly productDescription: $PropType['string'] | undefined;
+    readonly isPublic: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface Campaign extends $ObjectTypeDefinition {
     strictProps: Campaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Campaign';
-    description: 'A crowdfunding campaign for an OEM D2C product pre-sale or market validation initiative.';
+    description: 'A crowdfunding campaign for OEM D2C product pre-sales and market validation.';
     displayName: 'Campaign';
     icon: {
       type: 'blueprint';
@@ -155,13 +180,15 @@ export interface Campaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       pledges: $ObjectMetadata.Link<Pledge, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       settlements: $ObjectMetadata.Link<Settlement, true>;
     };
     pluralDisplayName: '';
@@ -174,6 +201,12 @@ export interface Campaign extends $ObjectTypeDefinition {
        *   display name: 'CampaignTitle'
        */
       campaignTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,9 +252,21 @@ export interface Campaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProductDescription'
+       *   display name: 'IsPublic'
        */
-      productDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

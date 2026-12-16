@@ -17,6 +17,12 @@ export namespace launchCampaign {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +32,7 @@ export namespace launchCampaign {
     currentAmount: {
       displayName: 'CurrentAmount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
     deadline: {
@@ -59,10 +65,22 @@ export namespace launchCampaign {
       nullable: false;
       type: 'string';
     };
-    productDescription: {
-      displayName: 'ProductDescription';
+    isPublic: {
+      displayName: 'IsPublic';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     status: {
@@ -92,14 +110,16 @@ export namespace launchCampaign {
   };
 
   /**
-   * Transitions a draft campaign to active status, making it available for pledges on the public appview.
+   * Creates and activates a new crowdfunding campaign with target amount and deadline.
    */
   export interface Params {
     readonly campaignTitle: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentAmount?: ActionParam.PrimitiveType<'double'> | null;
+    readonly currentAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly deadline?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -111,7 +131,11 @@ export namespace launchCampaign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly productDescription: ActionParam.PrimitiveType<'string'>;
+    readonly isPublic?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace launchCampaign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a draft campaign to active status, making it available for pledges on the public appview.
+     * Creates and activates a new crowdfunding campaign with target amount and deadline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: launchCampaign.Params,
@@ -140,21 +164,24 @@ export namespace launchCampaign {
 }
 
 /**
- * Transitions a draft campaign to active status, making it available for pledges on the public appview.
+ * Creates and activates a new crowdfunding campaign with target amount and deadline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} campaignTitle
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [currentAmount]
+ * @param {ActionParam.PrimitiveType<"double">} currentAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [deadline]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} productDescription
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublic]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"double">} targetAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace launchCampaign {
 export interface launchCampaign extends ActionDefinition<launchCampaign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'launchCampaign';
-    description: 'Transitions a draft campaign to active status, making it available for pledges on the public appview.';
+    description: 'Creates and activates a new crowdfunding campaign with target amount and deadline.';
     displayName: 'Launch Campaign';
     modifiedEntities: {
       Campaign: {
